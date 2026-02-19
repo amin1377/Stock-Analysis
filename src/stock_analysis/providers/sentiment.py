@@ -1,4 +1,4 @@
-"""Sentiment provider implementations (no paid API required)."""
+"""Sentiment provider implementations (free/no-paid-API baseline)."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from stock_analysis.providers.base import SentimentProvider
 
 
 class KeywordSentimentProvider(SentimentProvider):
-    """Rule-based sentiment analyzer with hard negative-event detection."""
+    """Interpretable rule-based sentiment analyzer for financial headlines."""
 
     def __init__(
         self,

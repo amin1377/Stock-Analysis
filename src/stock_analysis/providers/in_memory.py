@@ -1,7 +1,6 @@
 """In-memory provider implementations.
 
-These are useful for local experimentation, tests, and as a template for
-building real API-backed adapters.
+Useful for demo mode and tests, and as templates for API-backed adapters.
 """
 
 from __future__ import annotations
@@ -14,11 +13,7 @@ from stock_analysis.providers.base import MarketDataProvider, NewsProvider
 
 
 class InMemoryMarketDataProvider(MarketDataProvider):
-    """Simple provider backed by Python dictionaries.
-
-    Replace this class with a Yahoo/Finnhub/Polygon adapter without changing
-    any screener logic.
-    """
+    """Simple market provider backed by Python dictionaries."""
 
     def __init__(self, profiles: list[TickerProfile], prices_by_ticker: dict[str, list[PriceBar]]) -> None:
         self._profiles = profiles
@@ -33,7 +28,7 @@ class InMemoryMarketDataProvider(MarketDataProvider):
 
 
 class InMemoryNewsProvider(NewsProvider):
-    """News provider backed by Python dictionaries."""
+    """Simple news provider backed by Python dictionaries."""
 
     def __init__(self, news_items: list[NewsItem]) -> None:
         grouped: dict[str, list[NewsItem]] = defaultdict(list)

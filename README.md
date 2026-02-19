@@ -2,13 +2,13 @@
 
 A modular implementation of a **volatile micro-cap stock screener with news sentiment filtering**.
 
-## What now works out-of-the-box
+## What works out-of-the-box
 
-By default, the CLI now runs in **live mode** with free external data:
+By default, the CLI runs in **live mode** with free external data:
 
 - **Universe source:** SEC company tickers dataset (free, no key)
-- **Price data:** Yahoo Finance via Yahoo Finance public endpoints
-- **News data:** Yahoo Finance news via Yahoo Finance public endpoints
+- **Price data:** Yahoo Finance public endpoints
+- **News data:** Yahoo Finance RSS headlines
 - **Sentiment model:** local keyword-based sentiment (no key)
 
 A deterministic **demo mode** is also available for quick local verification.
@@ -29,7 +29,7 @@ src/stock_analysis/
     base.py                   # Provider protocols/interfaces
     in_memory.py              # Demo providers
     external.py               # SEC + Yahoo Finance providers
-    sentiment.py              # Keyword and VADER providers
+    sentiment.py              # Keyword sentiment provider
 
   engine/
     analytics.py              # Volatility calculations
